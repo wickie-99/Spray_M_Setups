@@ -1,0 +1,90 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+monitor_point_coords_out: 0                                           # Output monitor points coordinates
+monitors:
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, 0.0007, 0]                              # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0, -0.02, 0]                               # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, -0.02, 0]                               # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0, -0.048, 0]                              # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, 0, 0]                                   # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0.0002, 0, 0]                              # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, -0.0001, 0]                             # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0.0008, -0.0001, 0]                        # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, -0.001, 0]                              # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0.002, -0.001, 0]                          # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, -0.005, 0]                              # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0.003, -0.005, 0]                          # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+   -  line:
+         line_id:         1                                           # Unique identifier for monitored line.
+         stream_id:       0                                           # Stream ID associated with monitored entity.
+         num_points_in_line: 1000                                     # Number of points along this line.
+         start_point:
+            coordinates:  [0, -0.01, 0]                               # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         end_point:
+            coordinates:  [0.005, -0.01, 0]                           # Coordinate of end point for monitored line.
+            box_size:     0                                           # Half-length of box used for averaging data to the end point.
+         monitor_motion:  FIXED                                       # Motion of monitored entity - FIXED or MOVING.
+variable_and_statistical_type:
+   boundary:              ~
+   mass_average:          ~
+   volume_average:
+      general:            [VOID_FRACTION, PRESSURE, DENSITY, MACH, TEMPERATURE, TKE, VISC]
+      species_massfrac:   [NH3_LIQUID, NH3]
+

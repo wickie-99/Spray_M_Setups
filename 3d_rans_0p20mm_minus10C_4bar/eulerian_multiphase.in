@@ -1,0 +1,102 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+mom_conservative_form_flag: 1                                         # 0 = Solve momentum equation in non-conservative form, 1 = Solve momentum equation in conservative form.
+front_capture_model:      HRIC	                                      # NO_FRONT_CAPTURE, HRIC, PLIC, or FCT
+face_density_approximation: ARITHMETIC_AVERAGE                        # Face density approximation: ARITHMETIC_AVERAGE or HARMONIC_AVERAGE.
+reference_state:
+   ref_temp:              300                                         # Reference temperature for density.
+   ref_pres:              100000                                      # Reference pressure for density.
+species_density_based_solver:
+   couple_mom_flag:       1                                           # Solves for momentum inside PISO for the species density VOF solver.
+   couple_energy_flag:    1                                           # Solves for internal/total energy inside PISO/SIMPLE for the species density VOF solver.
+   inter_phase_diffusion_flag: 0                                      # Enable molecular diffusion for the species density VOF solver.
+   multistep_cfl_u:       OFF                                         # CFL used to determine the number of species sub-cycling to perform. multistep_cfl = 0 sub-cycling off; multistep_cfl > 0 sub-cycling on.
+   flux_limiter:
+      max_slope:          2                                           # Flux limiter turns off higher order treatment when normalized gradient is greater than given value for HRIC/FCT incompressible VOF.
+      min_threshold:      1e-10                                       # Flux limiter logic is skipped for a species when the species mass fraction content is less than given value for HRIC/FCT.
+      mules_flag:         0                                           # Turns on flux limiter MULES routine for HRIC/FCT.
+   flux_corrected_transport:
+      tol:                0.01                                        # Freezes the numerical scheme when system error < tol and number of iterations >= itmin for FCT.
+      itmin:              5                                           # Freezes the numerical scheme when piso/simple number of iterations >= itmin and system error < tol for FCT.
+      itmax:              50                                          # Freezes the numerical scheme when piso/simple number of iterations >= itmax for FCT.
+wall_adhesion_model:
+   wall_adhesion_flag:    0                                           # Flag for activating wall adhesion model.
+   equil_contact_angle:   0                                           # Contact angle of the interface with the boundary.
+   contact_angle_model:   STATIC
+   contact_angle_theta_0_adv: 0
+   contact_angle_theta_0_rec: 0
+   contact_angle_u_scale: 1
+   custom_contact_angle_control:
+      []
+cavitation_model:
+   cavitation_flag:       1                                           # Use Cavitation modeling: 0=no cavitation model, 1=HRM_model, 2=SS_model, 3=Singhal_model, and 4=Saito_model.
+   turbulence_correction:
+      cavitation_tke_correction_flag: 0                               # Flag to turn on correction to vapor pressure based on turbulence kinetic energy.
+      cav_correction_factor: 1                                        # Factor multiplied to turbulent kinetic energy correction term for vapor pressure.
+      cav_critical_factor: 1                                          # Factor multiplied to critical pressure, not allowing vapor pressure correction to exceed critical pressure.
+   cav_erosion_flag:      0
+   ifm_model:
+      ifm_threshold:      1000000000
+   glm_model:
+      glm_threshold:      10000000
+   epm_model:
+      epm_threshold:      10000000
+   cav_liquid:            NH3_LIQUID                                  # Name of the liquid species.
+   cav_gas:               NH3                                         # Name of the vapor species.
+   cav_regions:           [3, 1, 2, 0]
+   hrm_model:
+      cav_time_scale:     3.87e-07                                    # Cavitation time scale coefficient.
+      cond_time_scale:    0.00192                                     # Condensation time scale coefficient.
+      psi_vof_min:        1e-08                                       # Minimal allowed pressure ratio.
+      power_alpha:        -0.54                                       # Power index of void fraction.
+      power_phi:          -1.76                                       # Power index of non-dimensional pressure ratio.
+boiling_model:
+   bulk_boiling_flag:     0                                           # Use bulk boiling model: 0= no bulk boiling model, 1= Lee boiling model
+   wall_boiling_flag:     0                                           # Use wall boiling model: 0= no wall boiling model, 1= RPI wall boiling model.
+vof_spray_flag:           0                                           # Output vof_spray file.
+vof_elsa_flag:            0                                           # Flag to enable ELSA model for VoF to Lagrangian transition.
+dissolved_gas_model:
+   dissolved_gas_option:  OFF                                         # Option: OFF/passive_based/species_based.
+   gas:                   []                                          # Dissolved gas
+   liquid:                []                                          # Dissolved liquid
+   passive:               []                                          # non-internal passive or internal passive with fixed name
+   henry_constant:        []                                          # Henry constant
+   time_scale:            []                                          # Dissolved time scale
+   liquid_solvent:        []                                          # Liquid solvent
+drift_flux_model:
+   drift_flux_model_option: 0                                         # Use Drift flux modeling: 0=No drift flux model, 1=drift flux model, 2=drift flux model with large scale interface model.
+   effective_particle_diameter: 0.0001                                # Effective particle diameter of disperse phase.
+   inertial_effect_flag:  0                                           # Use inertial acceleration of disperse phase: 0=Off, 1=On.
+   inertial_limit:        98                                          # Limit value of inertial acceleration.
+   max_cfl_drift:         0.3                                         # CFL number based on drift velocity.
+   lsi_cutoff_gradient:   0.33                                        # The gradient cutoff value of volume fraction for the large scale interface model.
+   lsi_cutoff_value:      0.005                                       # The cutoff value of volume fraction for the large scale interface model.
+   disabled_region_list:  []                                          # The list showing in which region the drift flux model can be disabled.
+surface_compression_model:
+   surface_compression_flag: 0                                        # Flag for activating surface compression model.
+   intensity_scale:       1                                           # Tuning constant for the surface compression model: 0 completely turns off the model; 1 maximize the effect of the model.
+   gas_gas_flag:          0                                           # 0 = surface compression is turned off for gas-gas interaction; 1 = surface compression is active for gas-gas interaction.
+   gas_liquid_flag:       1                                           # 0 = surface compression is turned off for gas-liquid interaction; 1 = surface compression is active for gas-liquid interaction.
+   liquid_liquid_flag:    1                                           # 0 = surface compression is turned off for liquid-liquid interaction; 1 = surface compression is active for liquid-liquid interaction.
+multi_fluid_model:
+   multi_fluid_model_flag: 0                                          # Flag for activating multi-fluid model.
+   surface_tension_flag:  0                                           # Flag to turn on surface tension effect; 0 = Off; 1 = Explicit surface compression model; 2 = Implicit surface compression model.
+   lift_model:
+      option:             OFF                                         # Flag to turn on lift forces model.
+      cl_value:           0.5
+      surface_tension:    0.0625
+   virtual_mass_model:
+      option:             OFF                                         # Flag to turn on virtual mass model.
+      cvm_value:          0.5
+   drag_model:
+      option:             OFF                                         # Options of drag force model: 0 = No drag model; 1 = Schiller_Naumann.
+      effective_particle_diameter:
+         default:         0.0001                                      # Default particle diameter in m or SMD (sigma) model
+         particle_diameter_species_pairs:                             # Particle diameter for species pairs that overwrites the default diameter
+            []
+   interface_blend_function:
+      default:
+         option:          None                                        # Blending function option: 0 = None; 1 = Linear; 2 = Hyperbolic
+

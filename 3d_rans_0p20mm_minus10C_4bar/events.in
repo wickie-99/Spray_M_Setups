@@ -1,0 +1,21 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+events:
+   -  event:
+         type:            open                                        # Event type: open, close, valve, rigid_fsi, beam, pressure.
+         regions:         [0, 1]                                      # Event region(s).
+         contact_resistance_flag: 0                                   # Event contact resistance flag.
+         temporal_type:   PERMANENT                                   # Event temporal type.
+   -  event:
+         type:            open                                        # Event type: open, close, valve, rigid_fsi, beam, pressure.
+         regions:         [1, 2]                                      # Event region(s).
+         contact_resistance_flag: 0                                   # Event contact resistance flag.
+         temporal_type:   PERMANENT                                   # Event temporal type.
+   -  event:
+         type:            open                                        # Event type: open, close, valve, rigid_fsi, beam, pressure.
+         regions:         [2, 3]                                      # Event region(s).
+         contact_resistance_flag: 0                                   # Event contact resistance flag.
+         temporal_type:   PERMANENT                                   # Event temporal type.
+

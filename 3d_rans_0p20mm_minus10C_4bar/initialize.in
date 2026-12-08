@@ -1,0 +1,67 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+region_blocks:
+   -  region:
+         region_id:       0                                           # Region ID.
+         vel_init:        [0, 0, 0]                                   # Initial velocity in the region (m/s)
+         temp_init:       263.15                                      # Initial temperature in the region (K)
+         pres_init:       7000000                                     # Initial absolute pressure in the region (Pa)
+         enthalpy_init:   NOT_USED                                    # Initial enthalpy in the region (J/Kg). Will be used instead of temperature if a valid value is provided (default is an invalid value)
+         turbulence_init:
+            approach:     value                                       # Turbulence initialization methodology. VALE = Specify turbulence parameter values directly, SCALE = Specify turbulence through viscosity ratio and length scale.
+            value:
+               tke:       0.001                                       # Initial turbulent kinetic energy in the region (m^2/s^2)
+               eps:       112                                         # Initial tke dissipation rate in the region (m^2/s^3)
+         species_init:
+            N2:           1e-05
+            NH3_LIQUID:   0.99999
+         passive_init:
+            {}
+   -  region:
+         region_id:       1                                           # Region ID.
+         vel_init:        [0, 0, 0]                                   # Initial velocity in the region (m/s)
+         temp_init:       301.15                                      # Initial temperature in the region (K)
+         pres_init:       400000                                      # Initial absolute pressure in the region (Pa)
+         enthalpy_init:   NOT_USED                                    # Initial enthalpy in the region (J/Kg). Will be used instead of temperature if a valid value is provided (default is an invalid value)
+         turbulence_init:
+            approach:     value                                       # Turbulence initialization methodology. VALE = Specify turbulence parameter values directly, SCALE = Specify turbulence through viscosity ratio and length scale.
+            value:
+               tke:       1                                           # Initial turbulent kinetic energy in the region (m^2/s^2)
+               eps:       100                                         # Initial tke dissipation rate in the region (m^2/s^3)
+         species_init:
+            N2:           1
+         passive_init:
+            {}
+   -  region:
+         region_id:       2                                           # Region ID.
+         vel_init:        [0, 0, 0]                                   # Initial velocity in the region (m/s)
+         temp_init:       301.15                                      # Initial temperature in the region (K)
+         pres_init:       400000                                      # Initial absolute pressure in the region (Pa)
+         enthalpy_init:   NOT_USED                                    # Initial enthalpy in the region (J/Kg). Will be used instead of temperature if a valid value is provided (default is an invalid value)
+         turbulence_init:
+            approach:     value                                       # Turbulence initialization methodology. VALE = Specify turbulence parameter values directly, SCALE = Specify turbulence through viscosity ratio and length scale.
+            value:
+               tke:       1                                           # Initial turbulent kinetic energy in the region (m^2/s^2)
+               eps:       10                                          # Initial tke dissipation rate in the region (m^2/s^3)
+         species_init:
+            N2:           1
+         passive_init:
+            {}
+   -  region:
+         region_id:       3                                           # Region ID.
+         vel_init:        [0, 0, 0]                                   # Initial velocity in the region (m/s)
+         temp_init:       301.15                                      # Initial temperature in the region (K)
+         pres_init:       400000                                      # Initial absolute pressure in the region (Pa)
+         enthalpy_init:   NOT_USED                                    # Initial enthalpy in the region (J/Kg). Will be used instead of temperature if a valid value is provided (default is an invalid value)
+         turbulence_init:
+            approach:     value                                       # Turbulence initialization methodology. VALE = Specify turbulence parameter values directly, SCALE = Specify turbulence through viscosity ratio and length scale.
+            value:
+               tke:       1                                           # Initial turbulent kinetic energy in the region (m^2/s^2)
+               eps:       10                                          # Initial tke dissipation rate in the region (m^2/s^3)
+         species_init:
+            N2:           1
+         passive_init:
+            {}
+
