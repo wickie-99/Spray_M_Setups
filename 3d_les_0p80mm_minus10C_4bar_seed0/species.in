@@ -1,0 +1,27 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+parcel:
+   liquid:                []                                          # Liquid parcel species.
+   gas:                   []                                          # Gas parcel species (currently not supported).
+   solid:                 []                                          # Solid parcel species.
+porous_solid:             []                                          # Solid species for the materials in porous media.
+dispersed_eulerian_species:
+   liquid:                []                                          # Dispersed Eulerian liquid species.
+   gas:                   []                                          # Dispersed Eulerian gas species.
+   solid:                 []                                          # Dispersed Eulerian solid species.
+liquid:                   NH3_LIQUID                                  # Liquid species.
+liquid_non_newtonian:     []                                          # Non-Newtonian liquid species.
+gas:                      [N2, NH3]                                   # Gas species.
+solid:                    []                                          # Solid species.
+scalar:
+   {}
+passive:
+   {}
+internal_passive:
+   overwrite_schmidt_number:
+      {}
+   overwrite_solution_method:
+      {}
+

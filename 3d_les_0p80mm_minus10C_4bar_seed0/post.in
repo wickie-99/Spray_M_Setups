@@ -1,0 +1,15 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+cells:
+   geometry:              [logic_ijk, rank, region_id]
+   general:               [density, pressure, temperature, velocity, alpha, volume]
+   turbulence:            [turb_viscosity, yplus]
+   statistics:            []
+   species_massfrac:      [NH3, N2, NH3_LIQUID]
+cables:
+   general:               []
+region_list:              ALL                                         # Limit output to specific regions
+flow_through_treatment:   CELL_FACE                                   # Write flow through as boundaries or as cell value
+

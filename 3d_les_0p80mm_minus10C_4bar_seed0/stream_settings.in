@@ -1,0 +1,26 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+stream_match_species_settings: 0                                      # Used only when there are different species lists for different streams. 0 = CONVERGE matches species by name and renormalizes mass fractions so they add up to 1, 1 = CONVERGE uses the species matching behavior from stream_match_species.in.
+post_file_option:         COMBINED                                    # COMBINED or 0 = CONVERGE writes post files combining data from all streams to the outputs_*/output directory, STREAM_BASED or 1 = CONVERGE writes a separate set of post files for each stream to the outputs_*/stream<ID>/output directories, SEPARATE_STEADY_TRANSIENT or 2 = CONVERGE writes separate sets of post files for the steady-state and transient streams to the outputs_*/output_steady and outputs_*/output_transient subdirectories
+stream_list:
+   -  stream:
+         id:              0                                           # Stream ID. Each stream must have a unique ID of between 0 and 31, inclusive.
+         name:            Stream0                                     # Stream name.
+         solid_flag:      0                                           # 0 = The stream is in a fluid phase, 1 = The stream is in the solid phase.
+         override_directory: ""                                       # Name of the subdirectory containing override settings for the stream.
+         region_list:
+            -  region:
+                  id:     0                                           # Region ID.
+                  name:   injector region                             # Region name.
+            -  region:
+                  id:     1                                           # Region ID.
+                  name:   sac region                                  # Region name.
+            -  region:
+                  id:     2                                           # Region ID.
+                  name:   nozzle region                               # Region name.
+            -  region:
+                  id:     3                                           # Region ID.
+                  name:   outlet region                               # Region name.
+

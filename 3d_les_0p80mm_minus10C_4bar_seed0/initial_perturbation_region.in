@@ -1,0 +1,20 @@
+version: 5
+##!Exported by CONVERGE Studio v5.1.1 Dec 16 2025
+---
+
+perturbation_regions:
+   -  perturbation_region:
+         region_id:       [0, 1, 2, 3]                                # The region for initial perturbation.
+         velocity:
+            magnitude:    1                                           # Velocity perturbation magnitude (m/s).
+            length_scale: 5e-05                                       # Velocity perturbation length scale (m).
+            type:         ISOTROPIC                                   # Noise perturbation type for velocity: ISOTROPIC orISOTROPIC or GAUSSIAN (not available in 3.0.12 or earlier).
+         temperature:
+            magnitude:    0                                           # Temperature perturbation magnitude (K).
+            length_scale: 1                                           # Temperature perturbation length scale (m).
+            type:         ISOTROPIC                                   # Noise perturbation type for temperature: ISOTROPIC or GAUSSIAN (not available in 3.0.12 or earlier).
+         tke:
+            magnitude:    0                                           # Turbulent kinetic energy perturbation magnitude (m^2/s^2).
+            length_scale: 1                                           # Turbulent kinetic energy perturbation length scale (m).
+            type:         ISOTROPIC                                   # Noise perturbation type for tke: ISOTROPIC or GAUSSIAN (not available in 3.0.12 or earlier).
+
